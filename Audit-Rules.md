@@ -725,7 +725,7 @@ The headers can be either on the top row, the left column or in a grid layout. T
   </tr>
 </table>
 
-<!-- Good: Table has incomplete header column -->
+<!-- Bad: Table has incomplete header column -->
 <table> 
   <tr>
     <td>Cell</td>
