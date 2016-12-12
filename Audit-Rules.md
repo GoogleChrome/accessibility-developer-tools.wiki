@@ -85,6 +85,13 @@ The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#requiredState) has more 
 ### ARIA state and property values must be valid
 The values of ARIA states and properties must be of the correct type.
 
+**Good:**
+
+```html
+<!-- Good: the aria-hidden state is of type true/false -->
+<span aria-hidden="true">foo</span>
+```
+
 **Bad:**
 
 ```html
@@ -92,12 +99,7 @@ The values of ARIA states and properties must be of the correct type.
 <span aria-hidden="yes">foo</span>
 ```
 
-**Good:**
 
-```html
-<!-- Good: the aria-hidden state is of type true/false -->
-<span aria-hidden="true">foo</span>
-```
 
 The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#propcharacteristic_value) has more information on attribute value types.
 
@@ -155,16 +157,6 @@ The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_a
 
 ## AX_ARIA_08
 ### Elements with ARIA roles must ensure required owned elements are present
-**Bad:**
-
-```html
-<!-- Bad: the radiogroup role must own elements with role radio -->
-<ul role="radiogroup" aria-labelledby="foo"> 
-    <li id="radio1" tabindex="-1">Rainbow Trout</li> 
-    <li id="radio2" tabindex="-1">Brook Trout</li>
-    <li id="radio3" tabindex="0">Lake Trout</li>
-</ul>
-```
 
 **Good:**
 
@@ -177,22 +169,24 @@ The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_a
 </ul>
 ```
 
+
+**Bad:**
+
+```html
+<!-- Bad: the radiogroup role must own elements with role radio -->
+<ul role="radiogroup" aria-labelledby="foo"> 
+    <li id="radio1" tabindex="-1">Rainbow Trout</li> 
+    <li id="radio2" tabindex="-1">Brook Trout</li>
+    <li id="radio3" tabindex="0">Lake Trout</li>
+</ul>
+```
+
+
 The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#mustContain) has more information on "Required Owned Elements"
 
 ## AX_ARIA_09
 ### Elements with ARIA roles must be in the correct scope
 The required context role defines the owning container where a role is allowed.
-
-**Bad:**
-
-```html
-<!-- Bad: the listitem role must be owned by an element with role list -->
-<div> 
-    <span role="listitem">Rainbow Trout</span> 
-    <span role="listitem">Brook Trout</span>
-    <span role="listitem">Lake Trout</span>
-</div>
-```
 
 **Good:**
 
@@ -205,6 +199,19 @@ The required context role defines the owning container where a role is allowed.
 </div>
 ```
 
+**Bad:**
+
+```html
+<!-- Bad: the listitem role must be owned by an element with role list -->
+<div> 
+    <span role="listitem">Rainbow Trout</span> 
+    <span role="listitem">Brook Trout</span>
+    <span role="listitem">Lake Trout</span>
+</div>
+```
+
+
+
 The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#scope) has more information on "Required Context Role"
 
 ## AX_ARIA_10
@@ -213,18 +220,6 @@ Many ARIA attributes (states and properties) can only be used on elements with p
 
 For example `aria-posinset` is only supported by `listitem`, `option`, `menuitemradio`, `radio` and
 `treeitem`.
-
-
-**Bad:**
-
-```html
-<!-- Bad: the radio role does not support the aria-required property -->
-<ul role="radiogroup" aria-labelledby="foo"> 
-    <li aria-required="true" tabindex="-1" role="radio" aria-checked="false">Rainbow Trout</li> 
-    <li aria-required="true" tabindex="-1" role="radio" aria-checked="false">Brook Trout</li>
-    <li aria-required="true" tabindex="0" role="radio" aria-checked="true">Lake Trout</li>
-</ul>
-```
 
 **Good:**
 
@@ -237,12 +232,33 @@ For example `aria-posinset` is only supported by `listitem`, `option`, `menuitem
 </ul>
 ```
 
+**Bad:**
+
+```html
+<!-- Bad: the radio role does not support the aria-required property -->
+<ul role="radiogroup" aria-labelledby="foo"> 
+    <li aria-required="true" tabindex="-1" role="radio" aria-checked="false">Rainbow Trout</li> 
+    <li aria-required="true" tabindex="-1" role="radio" aria-checked="false">Brook Trout</li>
+    <li aria-required="true" tabindex="0" role="radio" aria-checked="true">Lake Trout</li>
+</ul>
+```
+
+
+
 The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#supportedState) has more information on "Supported States and Properties"
 
 ## AX_ARIA_11
 ### This element has an invalid ARIA attribute
 
 This audit rule  will warn you if it finds an `aria-*` attribute that is not listed in the [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#state_prop_def).
+
+**Good:**
+
+```html
+<!-- Good: Labeled using correctly spelled aria-labelledby -->
+<div id="address_label">Enter your address</div>
+<input aria-labelledby="address_label">
+```
 
 **Bad:**
 
@@ -254,19 +270,19 @@ This audit rule  will warn you if it finds an `aria-*` attribute that is not lis
 
 > _Note_: The attribute is spelled `aria-labelledby`, with two 'l's. This is to maintain consistency with existing accessibility APIs. In practice, the US spelling `aria-labeledby` is recognised by most browsers, but it should not be relied on.
 
-**Good:**
-
-```html
-<!-- Good: Labeled using correctly spelled aria-labelledby -->
-<div id="address_label">Enter your address</div>
-<input aria-labelledby="address_label">
-```
 
 ## AX_ARIA_12
 ### This element does not support ARIA roles, states and properties
 
 Some HTML elements should not be given ARIA attributes.
 This is often because they are not visible, for example `meta`, `html`, `script`, `style`.
+
+**Good:**
+
+```html
+<!-- Good: the meta element should not be given any ARIA attributes -->
+<meta charset="UTF-8">
+```
 
 **Bad:**
 
@@ -275,12 +291,7 @@ This is often because they are not visible, for example `meta`, `html`, `script`
 <meta charset="UTF-8" aria-hidden="false">
 ```
 
-**Good:**
 
-```html
-<!-- Good: the meta element should not be given any ARIA attributes -->
-<meta charset="UTF-8">
-```
 
 ## AX_ARIA_13
 
@@ -303,6 +314,14 @@ stub
 [WCAG 2.0, Guideline 3.1.1](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#meaning-doc-lang-id) requires that
 > "The default human language of each Web page can be programmatically determined"
 
+**Good:**
+
+```html
+<!-- Good: the default human language has been specified -->
+<!DOCTYPE html>
+<html lang="fr">
+```
+
 **Bad:**
 
 ```html
@@ -311,13 +330,7 @@ stub
 <html>
 ```
 
-**Good:**
 
-```html
-<!-- Good: the default human language has been specified -->
-<!DOCTYPE html>
-<html lang="fr">
-```
 
 ## AX_HTML_02
 ### An element's ID must be unique in the DOM
