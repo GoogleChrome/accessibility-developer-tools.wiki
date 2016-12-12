@@ -322,6 +322,15 @@ stub
 ## AX_HTML_02
 ### An element's ID must be unique in the DOM
 
+**Good:**
+
+```html
+<!-- Good: each id is unique -->
+<input type="radio" id="trout1" name="trout" value="rainbow"/>
+<input type="radio" id="trout2" name="trout" value="brook"/>
+<input type="radio" id="trout3" name="trout" value="lake"/>
+```
+
 **Bad:**
 
 ```html
@@ -331,14 +340,6 @@ stub
 <input type="radio" id="trout" name="trout" value="lake"/>
 ```
 
-**Good:**
-
-```html
-<!-- Good: each id is unique -->
-<input type="radio" id="trout1" name="trout" value="rainbow"/>
-<input type="radio" id="trout2" name="trout" value="brook"/>
-<input type="radio" id="trout3" name="trout" value="lake"/>
-```
 The [HTML5 spec](http://www.w3.org/TR/html5/dom.html#the-id-attribute) has more information on the `id` attribute.
 
 # Text
