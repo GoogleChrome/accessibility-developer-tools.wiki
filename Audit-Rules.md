@@ -471,14 +471,14 @@ stub
 ## AX_IMAGE_01
 ### Meaningful images should not be used in element backgrounds
 
-High-contrast mode on many browsers causes background images to be disabled. This causes problems when background images are used to display a _meaningful_ image, as opposed to a decorative or presentational background - for example, if the element is using the [CSS sprite](https://developer.mozilla.org/en-US/docs/Web/Guide/CSS/CSS_Image_Sprites) technique to display an icon. The result in this case would be that when high contrast mode is enabled, the icon would no longer be visible to the user. [Techniques for High-Contrast-Friendly Icons](https://developer.yahoo.com/blogs/ydn/techniques-high-contrast-friendly-icons-153038779.html) gives the following before and after example:
+High-contrast mode on many browsers causes background images to be disabled. This causes problems when background images are used to display a _meaningful_ image, as opposed to a decorative or presentational background - for example, if the element is using the [CSS sprite](https://developer.mozilla.org/en-US/docs/Web/Guide/CSS/CSS_Image_Sprites) technique to display an icon. The result in this case would be that when high contrast mode is enabled, the icon would no longer be visible to the user. [Techniques for High-Contrast-Friendly Icons](http://web.archive.org/web/20160728090107/https://developer.yahoo.com/blogs/ydn/techniques-high-contrast-friendly-icons-153038779.html) gives the following before and after example:
 
 
 ![a toolbar showing five different icon buttons](https://s2.yimg.com/bt/api/res/1.2/UATdTFXtVbHCQzCm7GMwZA--/YXBwaWQ9eW5ld3M7cT04NTt3PTE5MA--/http://media.zenfs.com/en-US/blogs/ydnblog/toolbar.png) (Before)
 
 ![five black squares](https://s.yimg.com/bt/api/res/1.2/AjH39o3zI8sStjZQOKR5mg--/YXBwaWQ9eW5ld3M7cT04NTt3PTE5MA--/http://media.zenfs.com/en-US/blogs/ydnblog/toolbar-hc-mode.png) (After)
 
-If possible, meaningful images should be displayed using an element with explicit image semantics, such as `<img>` or `<picture>`, so they remain visible in high contrast mode. (`<svg>` or `<canvas>` will also remain visible in high-contrast mode.) Note that sprites (an image that contains multiple images, often used for application icons) can still be used with an `<img>` tag.  See [Techniques for High-Contrast-Friendly Icons](https://developer.yahoo.com/blogs/ydn/techniques-high-contrast-friendly-icons-153038779.html) for full details on how to achieve this.
+If possible, meaningful images should be displayed using an element with explicit image semantics, such as `<img>` or `<picture>`, so they remain visible in high contrast mode. (`<svg>` or `<canvas>` will also remain visible in high-contrast mode.) Note that sprites (an image that contains multiple images, often used for application icons) can still be used with an `<img>` tag.  See [Techniques for High-Contrast-Friendly Icons](http://web.archive.org/web/20160728090107/https://developer.yahoo.com/blogs/ydn/techniques-high-contrast-friendly-icons-153038779.html) for full details on how to achieve this.
 
 # Focus
 
