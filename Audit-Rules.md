@@ -20,7 +20,7 @@
 
 The ARIA roles model requires that elements with a `role` attribute use a valid, non-abstract ARIA role. Each non-abstract ARIA role is mapped on to a known set of behavior by the user agent or assistive technology, so using an unknown role will result in the desired behavior not being available to the user.
 
-You can find a list of valid ARIA roles, along with descriptions and information on additional required attributes, on the [WAI-ARIA site](http://www.w3.org/TR/wai-aria/roles#roles_categorization).
+You can find a list of valid ARIA roles, along with descriptions and information on additional required attributes, on the [WAI-ARIA 1.0 site](https://www.w3.org/TR/wai-aria-1.0/roles#roles_categorization).
 
 ## AX_ARIA_02
 ### `aria-labelledby` attributes should refer to an element which exists in the DOM
@@ -60,7 +60,7 @@ You can find a list of valid ARIA roles, along with descriptions and information
 
 > _Note_: The attribute is spelled `aria-labelledby`, with two 'l's. This is to maintain consistency with existing accessibility APIs. In practice, the US spelling `aria-labeledby` is recognised by most browsers, but it should not be relied on.
 
-The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#aria-labelledby) has more information on `aria-labelledby`.
+The [WAI-ARIA 1.0 States and Properties spec](https://www.w3.org/TR/wai-aria-1.0/states_and_properties#aria-labelledby) has more information on `aria-labelledby`.
 
 ## AX_ARIA_03
 ### Elements with ARIA roles must have all required attributes for that role
@@ -79,7 +79,7 @@ The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_a
 <span role="checkbox" aria-labelledby="foo" tabindex="0"></span>
 ```
 
-The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#requiredState) has more information on "Required States and Properties"
+The [WAI-ARIA 1.0 spec](https://www.w3.org/TR/wai-aria-1.0/roles#requiredState) has more information on "Required States and Properties"
 
 ## AX_ARIA_04
 ### ARIA state and property values must be valid
@@ -101,7 +101,7 @@ The values of ARIA states and properties must be of the correct type.
 
 
 
-The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#propcharacteristic_value) has more information on attribute value types.
+The [WAI-ARIA 1.0 States and Properties spec](https://www.w3.org/TR/wai-aria-1.0/states_and_properties#propcharacteristic_value) has more information on attribute value types.
 
 ## AX_ARIA_05
 ### `role=main` should only appear on significant elements
@@ -133,7 +133,7 @@ If the relationship is represented in the DOM, do not use aria-owns.
 </ul>
 ```
 
-The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#aria-owns) has more information on `aria-owns`.
+The [WAI-ARIA 1.0 States and Properties spec](https://www.w3.org/TR/wai-aria-1.0/states_and_properties#aria-owns) has more information on `aria-owns`.
 
 ## AX_ARIA_07
 ### An element's ID must not be present in more than one aria-owns attribute at any time
@@ -153,7 +153,7 @@ The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_a
 </ul>
 ```
 
-The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#aria-owns) has more information on `aria-owns`.
+The [WAI-ARIA 1.0 States and Properties spec](https://www.w3.org/TR/wai-aria-1.0/states_and_properties#aria-owns) has more information on `aria-owns`.
 
 ## AX_ARIA_08
 ### Elements with ARIA roles must ensure required owned elements are present
@@ -182,7 +182,7 @@ The [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_a
 ```
 
 
-The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#mustContain) has more information on "Required Owned Elements"
+The [WAI-ARIA 1.0 spec](https://www.w3.org/TR/wai-aria-1.0/roles#mustContain) has more information on "Required Owned Elements"
 
 ## AX_ARIA_09
 ### Elements with ARIA roles must be in the correct scope
@@ -212,7 +212,7 @@ The required context role defines the owning container where a role is allowed.
 
 
 
-The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#scope) has more information on "Required Context Role"
+The [WAI-ARIA 1.0 spec](https://www.w3.org/TR/wai-aria-1.0/roles#scope) has more information on "Required Context Role"
 
 ## AX_ARIA_10
 ### This element has an unsupported ARIA attribute
@@ -245,12 +245,12 @@ For example `aria-posinset` is only supported by `listitem`, `option`, `menuitem
 
 
 
-The [WAI-ARIA spec](http://www.w3.org/TR/wai-aria/roles#supportedState) has more information on "Supported States and Properties"
+The [WAI-ARIA 1.0 spec](https://www.w3.org/TR/wai-aria-1.0/roles#supportedState) has more information on "Supported States and Properties"
 
 ## AX_ARIA_11
 ### This element has an invalid ARIA attribute
 
-This audit rule  will warn you if it finds an `aria-*` attribute that is not listed in the [WAI-ARIA States and Properties spec](http://www.w3.org/TR/wai-aria/states_and_properties#state_prop_def).
+This audit rule  will warn you if it finds an `aria-*` attribute that is not listed in the [WAI-ARIA 1.0 States and Properties spec](https://www.w3.org/TR/wai-aria-1.0/states_and_properties#state_prop_def).
 
 **Good:**
 
